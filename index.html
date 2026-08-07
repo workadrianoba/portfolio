@@ -4,9 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Adriano Bertolo Azevedo — Consultoria em TI &amp; Banco de Dados</title>
+<meta name="description" content="Consultoria independente em administração de banco de dados Oracle e PostgreSQL, desenvolvimento PHP, Power BI, infraestrutura em nuvem e automação com IA. Atendimento remoto em todo o Brasil.">
+<meta name="author" content="Adriano Bertolo Azevedo">
+<meta name="theme-color" content="#0B1220">
+<link rel="canonical" href="https://workadrianoba.github.io/portfolio-adriano/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Adriano Bertolo Azevedo">
+<meta property="og:url" content="https://workadrianoba.github.io/portfolio-adriano/">
+<meta property="og:title" content="Adriano Bertolo Azevedo — Consultoria em TI &amp; Banco de Dados">
+<meta property="og:description" content="Administração de banco de dados Oracle e PostgreSQL, infraestrutura em nuvem e automação com IA para empresas que não podem parar de operar.">
+<meta property="og:image" content="https://workadrianoba.github.io/portfolio-adriano/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adriano Bertolo Azevedo — Consultoria em TI e Banco de Dados">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adriano Bertolo Azevedo — Consultoria em TI &amp; Banco de Dados">
+<meta name="twitter:description" content="Administração de banco de dados Oracle e PostgreSQL, infraestrutura em nuvem e automação com IA.">
+<meta name="twitter:image" content="https://workadrianoba.github.io/portfolio-adriano/og-image.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
     --ink:#0B1220;
@@ -16,6 +38,9 @@
     --line-dark:#25324A;
     --accent:#2C7BE5;
     --accent-2:#17A2B8;
+    /* variantes com contraste >= 4.5:1 sobre fundo claro (WCAG AA) */
+    --accent-strong:#1A5FB4;
+    --accent-2-strong:#0E7C8C;
     --text:#101826;
     --muted:#5B6B84;
     --muted-onDark:#8CA0BD;
@@ -43,6 +68,19 @@
     outline:2px solid var(--accent);
     outline-offset:3px;
     border-radius:4px;
+  }
+
+  .skip-link{
+    position:absolute; left:-9999px; top:0; z-index:100;
+    background:var(--ink); color:var(--white);
+    padding:12px 18px; border-radius:0 0 8px 0; font-weight:600;
+  }
+  .skip-link:focus{left:0;}
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px;
+    margin:-1px; padding:0; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap; border:0;
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -74,10 +112,16 @@
     transition:background .15s ease;
   }
   .nav-cta:hover{background:var(--accent);}
-  .nav-toggle{display:none;}
 
+  /* no mobile os links descem para uma faixa rolavel em vez de sumirem */
   @media (max-width:760px){
-    nav.links{display:none;}
+    .nav-inner{flex-wrap:wrap; gap:10px; padding:12px 20px;}
+    nav.links{
+      order:3; width:100%; gap:20px;
+      overflow-x:auto; -webkit-overflow-scrolling:touch;
+      padding-bottom:2px;
+    }
+    nav.links a{white-space:nowrap; font-size:0.85rem;}
     .nav-cta{padding:8px 12px; font-size:0.8rem;}
   }
 
@@ -124,17 +168,17 @@
     font-weight:600; font-size:0.92rem;
     transition:transform .15s ease, background .15s ease, border-color .15s ease;
   }
-  .btn-primary{background:var(--accent); color:var(--white);}
-  .btn-primary:hover{background:#4C93F0; transform:translateY(-1px);}
+  .btn-primary{background:var(--accent-strong); color:var(--white);}
+  .btn-primary:hover{background:var(--accent); transform:translateY(-1px);}
   .btn-secondary{border:1px solid var(--line-dark); color:var(--white);}
   .btn-secondary:hover{border-color:var(--accent-2); transform:translateY(-1px);}
 
   .hero-meta{
-    display:flex; gap:40px; flex-wrap:wrap;
+    display:flex; gap:40px; flex-wrap:wrap; list-style:none;
     border-top:1px solid var(--line-dark); padding-top:28px;
   }
-  .hero-meta div{font-size:0.85rem; color:var(--muted-onDark);}
-  .hero-meta strong{
+  .hero-meta li{font-size:0.85rem; color:var(--muted-onDark);}
+  .hero-meta .k{
     display:block; font-family:'Space Grotesk',sans-serif;
     font-size:1.5rem; color:var(--white); font-weight:600; margin-bottom:2px;
   }
@@ -144,7 +188,7 @@
   .section-head{max-width:620px; margin-bottom:48px;}
   .section-head .tag{
     font-family:'JetBrains Mono',monospace; font-size:0.78rem;
-    color:var(--accent); text-transform:lowercase; margin-bottom:12px; display:block;
+    color:var(--accent-strong); text-transform:lowercase; margin-bottom:12px; display:block;
   }
   .section-head h2{font-size:clamp(1.5rem,2.6vw,2rem); font-weight:700; margin-bottom:14px;}
   .section-head p{color:var(--muted); font-size:1rem;}
@@ -158,7 +202,7 @@
     background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
     padding:26px; box-shadow:0 1px 2px rgba(16,24,38,0.04);
   }
-  .about-card .mono{font-size:0.78rem; color:var(--accent); margin-bottom:14px; display:block;}
+  .about-card .mono{font-size:0.78rem; color:var(--accent-strong); margin-bottom:14px; display:block;}
   .about-card ul{list-style:none;}
   .about-card li{
     display:flex; justify-content:space-between; padding:10px 0;
@@ -203,7 +247,7 @@
     padding:26px; position:relative;
   }
   .proj-card .mono{
-    font-size:0.78rem; color:var(--accent-2); display:block; margin-bottom:12px;
+    font-size:0.78rem; color:var(--accent-2-strong); display:block; margin-bottom:12px;
   }
   .proj-card h3{font-size:1.08rem; font-weight:600; margin-bottom:10px;}
   .proj-card p{font-size:0.9rem; color:var(--muted); margin-bottom:16px;}
@@ -227,7 +271,7 @@
   .stack-wrap .section-head p{color:var(--muted-onDark);}
   .stack-wrap .section-head .tag{color:var(--accent-2);}
   .stack-wrap h2{color:var(--white);}
-  .pills{display:flex; flex-wrap:wrap; gap:10px;}
+  .pills{display:flex; flex-wrap:wrap; gap:10px; list-style:none;}
   .pill{
     font-family:'JetBrains Mono',monospace; font-size:0.82rem;
     padding:9px 15px; border:1px solid var(--line-dark); border-radius:20px;
@@ -273,17 +317,22 @@
     font-size:0.82rem; color:var(--muted);
   }
 
-  /* reveal animation */
-  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
-  .reveal.in{opacity:1; transform:translateY(0);}
+  /* reveal animation — so esconde se o JS estiver ativo, senao a pagina fica em branco */
+  .js .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease;}
+  .js .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .js .reveal{opacity:1; transform:none;}
+  }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="nav">
   <div class="nav-inner">
-    <div class="brand">Adriano <span>Azevedo</span></div>
-    <nav class="links">
+    <p class="brand">Adriano <span>Azevedo</span></p>
+    <nav class="links" aria-label="Navegação principal">
       <a href="#sobre">Sobre</a>
       <a href="#especialidades">Especialidades</a>
       <a href="#projetos">Projetos</a>
@@ -293,7 +342,9 @@
   </div>
 </header>
 
-<section class="hero">
+<main id="conteudo">
+
+<section class="hero" aria-labelledby="hero-title">
   <svg class="hero-diagram" viewBox="0 0 1120 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <g stroke="#2C7BE5" stroke-width="1" fill="none" opacity="0.7">
       <line x1="120" y1="90" x2="360" y2="90"/>
@@ -318,27 +369,27 @@
   </svg>
   <div class="wrap hero-inner">
     <span class="eyebrow mono">disponível para novos projetos</span>
-    <h1>Infraestrutura de dados que <em>não falha</em> quando mais importa.</h1>
+    <h1 id="hero-title">Infraestrutura de dados que <em>não falha</em> quando mais importa.</h1>
     <p class="lead">Consultoria em administração de banco de dados, automação e integração de IA para empresas que não podem parar de operar.</p>
     <div class="hero-ctas">
       <a class="btn-primary" href="#contato">Fale comigo</a>
-      <a class="btn-secondary" href="https://www.linkedin.com/in/adriano-bertolo-azevedo/" target="_blank" rel="noopener">Ver LinkedIn</a>
+      <a class="btn-secondary" href="https://www.linkedin.com/in/adriano-bertolo-azevedo/" target="_blank" rel="noopener">Ver LinkedIn<span class="visually-hidden"> (abre em nova aba)</span></a>
     </div>
-    <div class="hero-meta">
-      <div><strong>Oracle · PostgreSQL</strong>Administração e tuning de banco de dados</div>
-      <div><strong>AWS · GCP · Linux</strong>Infraestrutura e cloud</div>
-      <div><strong>Claude Code · MCP</strong>Automação com IA</div>
-    </div>
+    <ul class="hero-meta">
+      <li><span class="k">Oracle · PostgreSQL</span>Administração e tuning de banco de dados</li>
+      <li><span class="k">AWS · GCP · Linux</span>Infraestrutura e cloud</li>
+      <li><span class="k">Claude Code · MCP</span>Automação com IA</li>
+    </ul>
   </div>
 </section>
 
-<section id="sobre">
+<section id="sobre" aria-labelledby="sobre-title">
   <div class="wrap about-grid">
     <div class="reveal">
-      <span class="section-head" style="display:block">
+      <div class="section-head">
         <span class="tag mono">// sobre</span>
-        <h2>Consultor de TI focado em resultado, não em relatório.</h2>
-      </span>
+        <h2 id="sobre-title">Consultor de TI focado em resultado, não em relatório.</h2>
+      </div>
       <p>Atuo como consultor independente de TI, com foco em administração de banco de dados (Oracle e PostgreSQL), desenvolvimento PHP, business intelligence e infraestrutura em nuvem. Já apoiei empresas de logística, comércio exterior e e-commerce a resolver problemas concretos: bancos travados, consultas lentas, dashboards que não batiam e processos manuais demais para o tamanho da operação.</p>
       <p>Mais recentemente, tenho integrado ferramentas de IA — como Claude Code e agentes via MCP — diretamente no fluxo de trabalho técnico, usando automação para diagnosticar bancos de dados, gerar dashboards e reduzir tempo de resposta em incidentes.</p>
       <p>Baseado em Indaiatuba (SP), atendo clientes remotamente em todo o Brasil.</p>
@@ -358,41 +409,41 @@
   </div>
 </section>
 
-<section class="specialties" id="especialidades">
+<section class="specialties" id="especialidades" aria-labelledby="especialidades-title">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="tag mono">// especialidades</span>
-      <h2>Onde eu entrego mais valor</h2>
+      <h2 id="especialidades-title">Onde eu entrego mais valor</h2>
       <p>Serviços de consultoria organizados por frente técnica — do banco de dados até a automação com IA.</p>
     </div>
     <div class="spec-grid">
       <div class="spec-item reveal">
-        <div class="spec-icon">⛁</div>
+        <div class="spec-icon" aria-hidden="true">⛁</div>
         <h3>Administração de banco de dados</h3>
         <p>Tuning de performance, diagnóstico de incidentes, correção de objetos inválidos e planejamento de capacidade em Oracle e PostgreSQL.</p>
       </div>
       <div class="spec-item reveal">
-        <div class="spec-icon">⌥</div>
+        <div class="spec-icon" aria-hidden="true">⌥</div>
         <h3>Desenvolvimento PHP</h3>
         <p>Sistemas sob medida, integrações entre sistemas e automações de processos internos.</p>
       </div>
       <div class="spec-item reveal">
-        <div class="spec-icon">▤</div>
+        <div class="spec-icon" aria-hidden="true">▤</div>
         <h3>Business Intelligence</h3>
         <p>Dashboards e relatórios em Power BI, com dados cruzados de múltiplas fontes para decisões mais rápidas.</p>
       </div>
       <div class="spec-item reveal">
-        <div class="spec-icon">☁</div>
+        <div class="spec-icon" aria-hidden="true">☁</div>
         <h3>Infraestrutura &amp; Cloud</h3>
         <p>Administração de servidores Linux e Windows, provisionamento e operação em AWS e Google Cloud.</p>
       </div>
       <div class="spec-item reveal">
-        <div class="spec-icon">✦</div>
+        <div class="spec-icon" aria-hidden="true">✦</div>
         <h3>Automação com IA</h3>
         <p>Integração de LLMs e agentes (Claude Code, MCP) em fluxos técnicos: diagnóstico, documentação e suporte.</p>
       </div>
       <div class="spec-item reveal">
-        <div class="spec-icon">▣</div>
+        <div class="spec-icon" aria-hidden="true">▣</div>
         <h3>Gestão de projetos de TI</h3>
         <p>Planejamento, checklists e acompanhamento de projetos técnicos com Trello e Jira.</p>
       </div>
@@ -400,11 +451,11 @@
   </div>
 </section>
 
-<section id="projetos">
+<section id="projetos" aria-labelledby="projetos-title">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="tag mono">// projetos</span>
-      <h2>Alguns casos recentes</h2>
+      <h2 id="projetos-title">Alguns casos recentes</h2>
       <p>Detalhes de clientes omitidos por confidencialidade — os resultados abaixo são reais.</p>
     </div>
     <div class="proj-grid">
@@ -436,63 +487,65 @@
   </div>
 </section>
 
-<section id="stack">
+<section id="stack" aria-labelledby="stack-title">
   <div class="wrap">
     <div class="stack-wrap reveal">
       <div class="section-head">
         <span class="tag mono">// stack</span>
-        <h2>Ferramentas do dia a dia</h2>
+        <h2 id="stack-title">Ferramentas do dia a dia</h2>
         <p>Tecnologias e plataformas que uso com frequência em projetos de consultoria.</p>
       </div>
-      <div class="pills">
-        <span class="pill">Oracle</span>
-        <span class="pill">PostgreSQL</span>
-        <span class="pill">SQL</span>
-        <span class="pill">PHP</span>
-        <span class="pill">Power BI</span>
-        <span class="pill">Linux</span>
-        <span class="pill">Windows Server</span>
-        <span class="pill">AWS</span>
-        <span class="pill">Google Cloud</span>
-        <span class="pill">Node.js</span>
-        <span class="pill">Claude Code</span>
-        <span class="pill">MCP</span>
-        <span class="pill">Git</span>
-        <span class="pill">Jira</span>
-        <span class="pill">Trello</span>
-      </div>
+      <ul class="pills">
+        <li class="pill">Oracle</li>
+        <li class="pill">PostgreSQL</li>
+        <li class="pill">SQL</li>
+        <li class="pill">PHP</li>
+        <li class="pill">Power BI</li>
+        <li class="pill">Linux</li>
+        <li class="pill">Windows Server</li>
+        <li class="pill">AWS</li>
+        <li class="pill">Google Cloud</li>
+        <li class="pill">Node.js</li>
+        <li class="pill">Claude Code</li>
+        <li class="pill">MCP</li>
+        <li class="pill">Git</li>
+        <li class="pill">Jira</li>
+        <li class="pill">Trello</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="contato">
+<section id="contato" aria-labelledby="contato-title">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="tag mono">// contato</span>
-      <h2>Vamos conversar sobre o seu projeto</h2>
+      <h2 id="contato-title">Vamos conversar sobre o seu projeto</h2>
       <p>Respondo rápido por WhatsApp ou e-mail. Conte o que está travando na sua operação.</p>
     </div>
     <div class="contact-grid">
       <div class="contact-list reveal">
         <a class="contact-row" href="mailto:adriano.azevedo@outlook.com.br">
-          <div class="contact-icon">✉</div>
+          <div class="contact-icon" aria-hidden="true">✉</div>
           <div>
             <span class="label">E-mail</span>
             <span class="value">adriano.azevedo@outlook.com.br</span>
           </div>
         </a>
         <a class="contact-row" href="https://wa.me/5519991349220" target="_blank" rel="noopener">
-          <div class="contact-icon">☏</div>
+          <div class="contact-icon" aria-hidden="true">☏</div>
           <div>
             <span class="label">WhatsApp</span>
             <span class="value">(19) 99134-9220</span>
+            <span class="visually-hidden">(abre em nova aba)</span>
           </div>
         </a>
         <a class="contact-row" href="https://www.linkedin.com/in/adriano-bertolo-azevedo/" target="_blank" rel="noopener">
-          <div class="contact-icon">in</div>
+          <div class="contact-icon" aria-hidden="true">in</div>
           <div>
             <span class="label">LinkedIn</span>
             <span class="value">/in/adriano-bertolo-azevedo</span>
+            <span class="visually-hidden">(abre em nova aba)</span>
           </div>
         </a>
       </div>
@@ -505,17 +558,53 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">© 2026 Adriano Bertolo Azevedo — Consultoria em TI &amp; Banco de Dados. Indaiatuba, SP.</div>
 </footer>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Adriano Bertolo Azevedo — Consultoria em TI & Banco de Dados",
+  "url": "https://workadrianoba.github.io/portfolio-adriano/",
+  "email": "adriano.azevedo@outlook.com.br",
+  "telephone": "+5519991349220",
+  "areaServed": "BR",
+  "availableLanguage": "pt-BR",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Indaiatuba",
+    "addressRegion": "SP",
+    "addressCountry": "BR"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Adriano Bertolo Azevedo",
+    "jobTitle": "Consultor de TI e DBA",
+    "sameAs": ["https://www.linkedin.com/in/adriano-bertolo-azevedo/"]
+  },
+  "knowsAbout": [
+    "Oracle Database", "PostgreSQL", "Tuning de banco de dados",
+    "PHP", "Power BI", "AWS", "Google Cloud", "Linux", "Automação com IA"
+  ]
+}
+</script>
+
 <script>
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {threshold:0.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
 </script>
 
 </body>
