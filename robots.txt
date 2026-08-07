@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://workadrianoba.github.io/portfolio-adriano/sitemap.xml
+Sitemap: https://workadrianoba.github.io/portfolio/sitemap.xml

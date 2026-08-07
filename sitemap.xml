@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://workadrianoba.github.io/portfolio-adriano/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://workadrianoba.github.io/portfolio-adriano/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://workadrianoba.github.io/portfolio-adriano/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://workadrianoba.github.io/portfolio-adriano/"/>
+    <loc>https://workadrianoba.github.io/portfolio/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://workadrianoba.github.io/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://workadrianoba.github.io/portfolio/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://workadrianoba.github.io/portfolio/"/>
     <lastmod>2026-08-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://workadrianoba.github.io/portfolio-adriano/en/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://workadrianoba.github.io/portfolio-adriano/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://workadrianoba.github.io/portfolio-adriano/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://workadrianoba.github.io/portfolio-adriano/"/>
+    <loc>https://workadrianoba.github.io/portfolio/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://workadrianoba.github.io/portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://workadrianoba.github.io/portfolio/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://workadrianoba.github.io/portfolio/"/>
     <lastmod>2026-08-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
