@@ -210,6 +210,18 @@
         <span class="proj-result">Queries up to 90% faster</span>
       </div>
       <div class="proj-card reveal">
+        <span class="mono">-- pg_crash_recovery</span>
+        <h3>Recovering a PostgreSQL server that would not start after a crash</h3>
+        <p>The database failed crash recovery on every start attempt. Root cause isolated in the tablespace layout; the fix was rehearsed on a cold copy first, then applied to the original with page-level integrity checks.</p>
+        <span class="proj-result">Zero data loss, 6,996 relations verified</span>
+      </div>
+      <div class="proj-card reveal">
+        <span class="mono">-- pg_large_objects</span>
+        <h3>Orphaned large object cleanup on a production PostgreSQL</h3>
+        <p>Diagnosed growth from unreferenced large objects, validated the removal set through two independent paths, and automated a daily routine to prevent re-accumulation.</p>
+        <span class="proj-result">425k orphaned objects removed online in about a minute</span>
+      </div>
+      <div class="proj-card reveal">
         <span class="mono">-- comex_compliance</span>
         <h3>DBA consulting for a foreign trade platform</h3>
         <p>Diagnosis and remediation of dozens of invalid objects, a phased technical checklist and reusable diagnostic scripts.</p>

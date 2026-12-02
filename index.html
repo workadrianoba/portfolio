@@ -209,6 +209,18 @@
         <span class="proj-result">Consultas até 90% mais rápidas</span>
       </div>
       <div class="proj-card reveal">
+        <span class="mono">-- pg_crash_recovery</span>
+        <h3>Recuperação de PostgreSQL que não subia após queda</h3>
+        <p>Banco travado em crash recovery a cada tentativa de start. Causa isolada no layout de tablespaces, correção ensaiada antes numa cópia a frio e aplicada no original, com verificação de integridade página a página.</p>
+        <span class="proj-result">Zero perda de dados, 6.996 relações verificadas</span>
+      </div>
+      <div class="proj-card reveal">
+        <span class="mono">-- pg_large_objects</span>
+        <h3>Limpeza de large objects órfãos em PostgreSQL de produção</h3>
+        <p>Diagnóstico de crescimento por large objects sem referência, validação por dois caminhos independentes antes de remover e rotina diária automatizada para impedir o reacúmulo.</p>
+        <span class="proj-result">425 mil objetos órfãos removidos online, em cerca de 1 minuto</span>
+      </div>
+      <div class="proj-card reveal">
         <span class="mono">-- compliance_comex</span>
         <h3>Consultoria DBA para plataforma de comércio exterior</h3>
         <p>Diagnóstico e correção de dezenas de objetos inválidos, checklist técnico em fases e scripts de diagnóstico reutilizáveis.</p>
